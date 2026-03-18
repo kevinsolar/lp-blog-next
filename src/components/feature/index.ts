@@ -1,1 +1,1 @@
-export * from './feature-seciton'
+export * from './feature-section'
