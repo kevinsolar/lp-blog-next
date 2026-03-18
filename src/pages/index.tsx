@@ -1,3 +1,4 @@
+import { CustomersStory } from "@/components/customers";
 import { Feature } from "@/components/feature";
 import { Hero } from "@/components/hero";
 import { Support } from "@/components/support";
@@ -8,6 +9,7 @@ export default function Home() {
       <Hero />
       <Feature />
       <Support />
+      <CustomersStory />
     </section>
   );
 }
