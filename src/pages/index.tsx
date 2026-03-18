@@ -1,3 +1,4 @@
+import { CTA } from "@/components/cta";
 import { CustomersStory } from "@/components/customers";
 import { Feature } from "@/components/feature";
 import { Hero } from "@/components/hero";
@@ -10,6 +11,7 @@ export default function Home() {
       <Feature />
       <Support />
       <CustomersStory />
+      <CTA />
     </section>
   );
 }
