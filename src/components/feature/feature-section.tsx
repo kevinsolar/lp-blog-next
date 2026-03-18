@@ -5,12 +5,12 @@ import Image from "next/image"
 
 export function Feature() {
 	return (
-		<section className="container bg-gray-700 grid gap-6 md:grid-cols-2 py-8 md:py-10">
+		<section className="container grid gap-6 md:grid-cols-2 py-8 md:py-10">
 			<div className="flex flex-col gap-4 rounded-lg bg-gray-500 p-6 md:p-12">
 				<span className="text-body-tag text-blue-200 bg-blue-400 px-2 py-1 w-fit rounded-sm uppercase">
 					Simples
 				</span>
-				<h2 className="text-gray-100 text-heading-lg">
+				<h2 className="font-sans text-gray-100 text-heading-lg">
 					Crie um catálogo de produtos online em poucos minutos
 				</h2>
 			</div>
@@ -19,7 +19,7 @@ export function Feature() {
 				<span className="text-body-tag text-blue-200 bg-blue-400 px-2 py-1 w-fit rounded-sm uppercase">
 					prático
 				</span>
-				<h2 className="text-gray-100 text-heading-lg">
+				<h2 className="font-sans text-gray-100 text-heading-lg">
 					Venda para seu público através de uma plataforma única
 				</h2>
 			</div>
@@ -30,7 +30,7 @@ export function Feature() {
 						<span className="text-body-tag text-blue-200 bg-blue-400 px-2 py-1 w-fit rounded-sm uppercase">
 							personalizável
 						</span>
-						<h2 className="text-gray-100 text-heading-lg">
+						<h2 className="font-sans text-gray-100 text-heading-lg">
 							Tenha uma loja online personalizada com a cara da sua marca
 						</h2>
 

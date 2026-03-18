@@ -1,10 +1,4 @@
-import { PT_Sans_Caption } from "next/font/google"
 import Image from "next/image"
-
-const ptSans = PT_Sans_Caption({
-	subsets: ["latin"],
-	weight: "700",
-})
 
 const customersStories = [
 	{
@@ -31,7 +25,7 @@ export function CustomersStory() {
 	return (
 		<section className="container py-8 md:py-10">
 			<div className="flex flex-col items-center gap-12">
-				<h2 className={`${ptSans.className} text-heading-xl text-gray-100`}>
+				<h2 className="text-heading-xl text-gray-100 font-sans">
 					Quem utiliza, aprova!
 				</h2>
 

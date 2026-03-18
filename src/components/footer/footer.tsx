@@ -4,7 +4,7 @@ import { Logo } from "../logo"
 
 export function Footer() {
 	return (
-		<footer className="bg-gray-500">
+		<footer className="bg-gray-500 font-inter">
 			<div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-80">
 				<div className="flex justify-between gap-8 py-8">
 					<Logo />

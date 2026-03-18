@@ -10,7 +10,7 @@ export function Header() {
 				<div className="flex h-16 items-center justify-between">
 					<Logo />
 
-					<nav className="flex items-center gap-6">
+					<nav className="flex items-center gap-6 font-inter">
 						<ActiveLink href="/">Inicio</ActiveLink>
 						<ActiveLink href="/blog">Blog</ActiveLink>
 
