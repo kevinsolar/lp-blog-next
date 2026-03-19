@@ -1,0 +1,5 @@
+export * from "./hero"
+export * from "./feature"
+export * from "./support"
+export * from "./customers"
+export * from "./cta"

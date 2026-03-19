@@ -1,17 +1,9 @@
-import { CTA } from "@/components/cta";
-import { CustomersStory } from "@/components/customers";
-import { Feature } from "@/components/feature";
-import { Hero } from "@/components/hero";
-import { Support } from "@/components/support";
+import { LandingPage } from "@/templates/landing-page"
 
 export default function Home() {
-  return (
-    <section className="flex flex-col">
-      <Hero />
-      <Feature />
-      <Support />
-      <CustomersStory />
-      <CTA />
-    </section>
-  );
+	return (
+		<section className="flex flex-col">
+			<LandingPage />
+		</section>
+	)
 }
