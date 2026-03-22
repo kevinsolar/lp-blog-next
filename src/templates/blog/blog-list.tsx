@@ -1,5 +1,7 @@
 import { PostCard } from "@/components/post-card"
+import { PostGrid } from "@/components/post-grid"
 import { Search } from "@/components/search"
+import { allPosts } from "contentlayer/generated"
 import { useRouter } from "next/router"
 
 export function BlogList() {
@@ -7,9 +9,11 @@ export function BlogList() {
 	const query = router.query.q as string
 	const pageTitle = "Dicas e estratégias para impulsionar seu negócio"
 
+	const posts = allPosts
+
 	return (
 		<div className="flex flex-col py-24 flex-grow h-full">
-			<header>
+			<header className="pb-14">
 				<div className="container space-y-6 flex flex-col items-start justify-between md:flex-row md:items-end">
 					<div className="flex flex-col gap-4">
 						<span className="text-cyan-100 text-body-tag w-fit rounded-md text-center md:text-left py-2 px-3 bg-cyan-300">
@@ -34,7 +38,11 @@ export function BlogList() {
 				</div>
 			</header>
 
-      <PostCard  />
+			<PostGrid>
+				{posts.map((post) => (
+					<PostCard key={post._id} data={post} />
+				))}
+			</PostGrid>
 		</div>
 	)
 }
