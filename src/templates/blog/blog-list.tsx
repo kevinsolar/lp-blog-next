@@ -2,6 +2,7 @@ import { PostCard } from "@/components/post-card"
 import { PostGrid } from "@/components/post-grid"
 import { Search } from "@/components/search"
 import { allPosts } from "contentlayer/generated"
+import { Inbox } from "lucide-react"
 import { useRouter } from "next/router"
 
 export function BlogList() {
@@ -9,7 +10,13 @@ export function BlogList() {
 	const query = router.query.q as string
 	const pageTitle = "Dicas e estratégias para impulsionar seu negócio"
 
-	const posts = allPosts
+	const posts = query
+		? allPosts.filter((post) =>
+				post.title.toLowerCase()?.includes(query.toLowerCase()),
+			)
+		: allPosts
+
+	const hasPosts = posts.length > 0
 
 	return (
 		<div className="flex flex-col py-24 flex-grow h-full">
@@ -38,11 +45,20 @@ export function BlogList() {
 				</div>
 			</header>
 
-			<PostGrid>
-				{posts.map((post) => (
-					<PostCard key={post._id} data={post} />
-				))}
-			</PostGrid>
+			{hasPosts && (
+				<PostGrid>
+					{posts.map((post) => (
+						<PostCard key={post._id} data={post} />
+					))}
+				</PostGrid>
+			)}
+      {!hasPosts && (
+        <div className="container flex flex-col items-center justify-center gap-8 border-dashed border-2 border-gray-100 p-8 md:p-12 rounded-lg">
+          <Inbox className="h-12 w-12 text-cyan-100" />
+
+          <p className="text-gray-100 text-center">Nada por aqui ainda...</p>
+        </div>
+      )}
 		</div>
 	)
 }

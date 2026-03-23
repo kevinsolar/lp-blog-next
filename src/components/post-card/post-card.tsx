@@ -30,11 +30,13 @@ export function PostCard({ data }: PostCardProps) {
 				{/* Image container */}
 				<div className="relative">
 					<div className="absolute top-0 right-0 px-3 py-1 bg-gray-600 rounded-bl-[10px] backdrop-blur-sm">
-						<span className="text-gray-300 text-body-xs">{data.date}</span>
+						<span className="text-gray-300 text-body-xs">
+							{new Date(data.date).toLocaleDateString("pt-br")}
+						</span>
 					</div>
 					<Image
 						src={data.image.trimEnd()}
-						alt=""
+						alt={data.title}
 						width={288}
 						height={144}
 						className="w-full h-40 object-cover object-center rounded-t-[8px]"
@@ -53,7 +55,7 @@ export function PostCard({ data }: PostCardProps) {
 						<div className="relative h-5 w-5 md:h-6 md:w-6 overflow-hidden rounded-full border border-blue-200">
 							<Image
 								src={data.author?.avatar || ""}
-								alt=""
+								alt={data.author?.name || ""}
 								fill
 								className="object-cover"
 							/>
