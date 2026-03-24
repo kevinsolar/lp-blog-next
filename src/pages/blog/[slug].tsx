@@ -14,6 +14,7 @@ import {
 import { Avatar } from "@/components/avatar"
 import { AvatarContent } from "@/components/avatar/avatar-content"
 import { Markdown } from "@/components/markdown"
+import { Button } from "@/components/ui/button"
 
 export default function PostPage() {
 	const router = useRouter()
@@ -26,7 +27,7 @@ export default function PostPage() {
 	const publishedDate = new Date(post?.date).toLocaleDateString("pt-br")
 
 	return (
-		<main className="mt-32 text-gray-100">
+		<main className="mt-32 mb-12 text-gray-100">
 			<div className="container space-y-12 px-4 md:px-8">
 				<Breadcrumb>
 					<BreadcrumbList>
@@ -65,6 +66,7 @@ export default function PostPage() {
 								<Avatar.Image
 									src={post?.author?.avatar?.trimEnd() ?? ""}
 									alt={post?.title}
+									size="sm"
 								/>
 								<AvatarContent>
 									<Avatar.Title>{post?.author?.name}</Avatar.Title>
@@ -80,6 +82,22 @@ export default function PostPage() {
 							<Markdown content={post.body.raw} />
 						</div>
 					</article>
+
+					<aside className="space-y-6">
+						<div className="rounded-lg bg-gray-700 p-4 md:p-6">
+							<h2 className="mb-4 text-heading-xs text-gray-100">
+								Compartilhe
+							</h2>
+
+							<div className="space-y-3">
+								{[{ key: "1", name: "Linkedin" }].map((provider) => (
+									<Button key={provider.key} variant="outline">
+                    {provider.name}
+                  </Button>
+								))}
+							</div>
+						</div>
+					</aside>
 				</section>
 			</div>
 		</main>

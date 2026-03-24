@@ -1,5 +1,7 @@
 import Image from "next/image"
 import Link from "next/link"
+import { Avatar } from "../avatar"
+import { AvatarContent } from "../avatar/avatar-content"
 
 type Author = {
 	name?: string
@@ -26,7 +28,7 @@ export function PostCard({ data }: PostCardProps) {
 			className="w-full max-w-2xl rounded-[12px] border border-gray-400 bg-gray-600 overflow-hidden transition-all duration-300 hover:border-blue-300"
 		>
 			{/* Content */}
-			<div className="p-2 rounded-md overflow-hidden">
+			<div className="p-2 rounded-md overflow-hidden h-full flex flex-col justify-between">
 				{/* Image container */}
 				<div className="relative">
 					<div className="absolute top-0 right-0 px-3 py-1 bg-gray-600 rounded-bl-[10px] backdrop-blur-sm">
@@ -44,25 +46,23 @@ export function PostCard({ data }: PostCardProps) {
 				</div>
 
 				{/* Post Content */}
-				<div className="text-gray-300 px-2 mt-4 space-y-2">
+				<div className="text-gray-300 px-2 mt-4 space-y-2 flex-1">
 					<h2 className="text-heading-sm text-gray-100 line-clamp-3">
 						{data.title}
 					</h2>
 
 					<p className="text-body-sm line-clamp-3">{data.description}</p>
+				</div>
 
-					<div className="flex items-center gap-3 border-t border-gray-400 py-4">
-						<div className="relative h-5 w-5 md:h-6 md:w-6 overflow-hidden rounded-full border border-blue-200">
-							<Image
-								src={data.author?.avatar || ""}
-								alt={data.author?.name || ""}
-								fill
-								className="object-cover"
-							/>
-						</div>
-
-						<span className="text-body-xs">{data.author?.name}</span>
-					</div>
+				<div className="flex items-center gap-3 border-t border-gray-400 py-4 mt-2">
+					<Avatar.Container>
+						<Avatar.Image
+							src={data.author?.avatar ?? ""}
+							alt={data.author?.name ?? ""}
+							size="xs"
+						/>
+						<Avatar.Title>{data.author?.name}</Avatar.Title>
+					</Avatar.Container>
 				</div>
 			</div>
 		</Link>
