@@ -15,6 +15,7 @@ import { Avatar } from "@/components/avatar"
 import { AvatarContent } from "@/components/avatar/avatar-content"
 import { Markdown } from "@/components/markdown"
 import { Button } from "@/components/ui/button"
+import { useShare } from "@/hooks"
 
 export default function PostPage() {
 	const router = useRouter()
@@ -25,6 +26,12 @@ export default function PostPage() {
 	)!
 
 	const publishedDate = new Date(post?.date).toLocaleDateString("pt-br")
+
+  const { shareButtons } = useShare({
+    url: slug,
+    title: post.title,
+    text: post.description
+  })
 
 	return (
 		<main className="mt-32 mb-12 text-gray-100">
@@ -90,8 +97,9 @@ export default function PostPage() {
 							</h2>
 
 							<div className="space-y-3">
-								{[{ key: "1", name: "Linkedin" }].map((provider) => (
-									<Button key={provider.key} variant="outline">
+								{shareButtons.map((provider) => (
+									<Button key={provider.provider} variant="outline" onClick={() => provider.action}>
+                    {provider.icon}
                     {provider.name}
                   </Button>
 								))}
