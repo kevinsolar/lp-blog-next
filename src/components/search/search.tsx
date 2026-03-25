@@ -1,13 +1,13 @@
 import { cn } from "@/lib/utils"
 import { CircleX, SearchIcon } from "lucide-react"
-import { useRouter } from "next/router"
+import { useRouter, useSearchParams } from "next/navigation"
 import { useCallback } from "react"
 
 export function Search() {
 	// Criando a funcionalidade de pesquisa, buscando atraves de queryParams
 	const router = useRouter()
-	const query = (router.query.q as string) ?? "" // caso a query seja undefined ou null, entao o default sera ""
-
+	const searchParams = useSearchParams()
+	const query = searchParams?.get("q") ?? ""
 
 	const handleSearch = useCallback(
 		(event: React.FormEvent) => {
@@ -17,21 +17,19 @@ export function Search() {
 				router.push(`/blog?q=${encodeURIComponent(query)}`)
 			}
 		},
-		[query, router]
+		[query, router],
 	)
 
 	const handleQueryChange = (event: React.ChangeEvent<HTMLInputElement>) => {
 		const newQuery = event.target.value
 
-		router.push(`/blog?q=${encodeURIComponent(newQuery)}`, undefined, {
-			shallow: true,
+		router.push(`/blog?q=${encodeURIComponent(newQuery)}`, {
 			scroll: false,
 		})
 	}
 
 	const resetSearch = () => {
-		router.push("/blog", undefined, {
-			shallow: true,
+		router.push("/blog", {
 			scroll: false,
 		})
 	}
@@ -48,7 +46,7 @@ export function Search() {
 			<input
 				type="text"
 				placeholder="Buscar"
-        value={query}
+				value={query}
 				onChange={handleQueryChange}
 				className="w-full h-10 md:w-60 bg-transparent border border-gray-400 pl-9 text-gray-100 rounded-md text-body-sm outline-none transition-all duration-200 focus-within:border-blue-300 focus-within:ring-1 focus-within:ring-blue-300 placeholder:text-gray-300 placeholder:text-body-sm"
 			/>

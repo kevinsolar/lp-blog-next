@@ -7,9 +7,7 @@ export default function PostPage({ post }: PostBodyProps) {
 }
 
 export const getStaticPaths = (async () => {
-	const sortedPosts = allPosts.sort(
-		(a, b) => new Date(b.date).getTime() - new Date(a.date).getTime(),
-	)
+	
 
 	const recentPosts = sortedPosts.slice(0, 5)
 	const paths = recentPosts.map((post) => ({

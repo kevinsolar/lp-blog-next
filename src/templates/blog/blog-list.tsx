@@ -1,17 +1,20 @@
+"use client"
+
 import { PostCard } from "@/components/post-card"
 import { PostGrid } from "@/components/post-grid"
 import { Search } from "@/components/search"
 import { Post } from "contentlayer/generated"
 import { Inbox } from "lucide-react"
-import { useRouter } from "next/router"
+import { useSearchParams } from "next/navigation"
+
 
 export type BlogListProps = {
   posts: Post[]
 }
 
 export function BlogList({posts}: BlogListProps) {
-	const router = useRouter()
-	const query = router.query.q as string
+	const searchParams = useSearchParams()
+	const query = searchParams?.get("q") ?? ""
 	const pageTitle = "Dicas e estratégias para impulsionar seu negócio"
 
 	const postsList = query
