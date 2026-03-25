@@ -1,4 +1,4 @@
-import { Facebook, Linkedin, Slack, X } from "lucide-react"
+import { Facebook, Linkedin, Slack, Twitter } from "lucide-react"
 
 export type ShareConfig = {
 	url: string
@@ -6,7 +6,12 @@ export type ShareConfig = {
 	text?: string
 }
 
-export type SocialProvider = "linkedin" | "facebook" | "slack" | "xwitter"
+export type SocialProvider =
+	| "linkedin"
+	| "facebook"
+	| "slack"
+	| "xwitter"
+	| "clipboard"
 
 export const SOCIAL_PROVIDERS = {
 	linkedin: {
@@ -29,7 +34,7 @@ export const SOCIAL_PROVIDERS = {
 	},
 	xwitter: {
 		name: "X",
-		icon: <X className="h-4 w-4" />,
+		icon: <Twitter className="h-4 w-4" />,
 		shareUrl: (config: ShareConfig) =>
 			`https://www.x.com/intent/tweet?url=${encodeURIComponent(config.url)}&text=${encodeURIComponent(config.title || "")}`,
 	},
