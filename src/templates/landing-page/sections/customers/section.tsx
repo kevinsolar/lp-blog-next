@@ -14,8 +14,8 @@ const customersStories = [
 		content:
 			"Transformar minha ideia em uma loja online foi fácil e rápido. Adorei as opções de personalização e a simplicidade para gerenciar os pedidos. Já vejo meus produtos alcançando mais pessoas!",
 		author: {
-			name: "Annette Bones",
-			role: "CEO na Anne Corp",
+			name: "Jacob Jones",
+			role: "CEO na JJ Org",
 			avatar: "/assets/customers/jacob-j.png",
 		},
 	},
